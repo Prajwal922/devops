@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hytech Gym | Fitness & Wellness</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #111827;
+            --surface-soft: #1f2937;
+            --text: #f8fafc;
+            --accent: #ef4444;
+            --accent-soft: #fca5a5;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, sans-serif;
+            background: radial-gradient(circle at top left, rgba(239, 68, 68, 0.18), transparent 30%),
+                linear-gradient(180deg, #020617, #0f172a 55%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(14px);
+            z-index: 10;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--muted);
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 88px 32px 64px;
+            display: grid;
+            gap: 32px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr);
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5vw, 4.4rem);
+            margin: 0 0 18px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .hero .buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 16px 26px;
+            font-weight: 700;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .button.primary {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: #fff;
+        }
+
+        .button.outline {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(24px);
+        }
+
+        .stats {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 28px;
+        }
+
+        .stat {
+            padding: 20px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 72px 32px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            border-radius: 999px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+        }
+
+        .grid-card {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .feature span {
+            display: inline-flex;
+            min-width: 30px;
+            min-height: 30px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: rgba(236, 72, 153, 0.15);
+            color: #fbcfe8;
+            font-size: 0.95rem;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        input,
+        select,
+        textarea {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            padding: 16px 18px;
+            outline: none;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: rgba(239, 68, 68, 0.65);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            margin-top: 12px;
+            display: inline-flex;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .testimonials,
+        .trainers {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .testimonial,
+        .trainer {
+            padding: 26px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .testimonial p,
+        .trainer p {
+            color: var(--muted);
+        }
+
+        .testimonial strong,
+        .trainer strong {
+            display: block;
+            margin-top: 16px;
+            color: var(--text);
+        }
+
+        footer {
+            padding: 28px 32px 48px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 18px 0 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 56px;
+            }
+
+            header {
+                padding: 18px 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#home" class="brand">HYTECH GYM</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#admission">Admission</a>
+            <a href="#trainers">Trainers</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <p style="margin:0; color:#f97316; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; font-size:0.85rem;">Strength. Energy. Community.</p>
+            <h1>Build strength, stay motivated, and join a supportive fitness community.</h1>
+            <p>Hytech Gym is your place for premium equipment, expert coaching, flexible membership plans, and online admission through our website. Start your fitness journey today.</p>
+            <div class="buttons">
+                <a href="#admission" class="button primary">Take Admission</a>
+                <a href="#services" class="button outline">View Programs</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <strong>24/7 Access</strong>
+                    <span>Open every day with secure entry and flexible timings.</span>
+                </div>
+                <div class="stat">
+                    <strong>150+ Classes</strong>
+                    <span>Group classes, personal training, yoga, and high-intensity workouts.</span>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card">
+            <h3>Join Hytech Gym</h3>
+            <p>Discover a modern facility built for all fitness levels, with cardio, strength, recovery, and nutrition support under one roof.</p>
+            <div class="feature-list">
+                <div class="feature"><span>✓</span> Certified personal trainers</div>
+                <div class="feature"><span>✓</span> Nutrition & meal planning</div>
+                <div class="feature"><span>✓</span> Member app & progress tracking</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="section-title"><h2>About the Gym</h2></div>
+        <div class="grid-card">
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>At Hytech Gym, we help you achieve lasting results with expert guidance, tailored programs, and a motivating atmosphere.</p>
+            </div>
+            <div class="card">
+                <h3>Why Choose Us</h3>
+                <p>Plenty of machines, real trainers, clean spaces, and a friendly environment make every workout easier to commit to.</p>
+            </div>
+            <div class="card">
+                <h3>What We Offer</h3>
+                <p>Strength training, cardio, functional fitness, yoga, recovery zones, and online admission for a faster join process.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-title"><h2>Membership & Services</h2></div>
+        <div class="grid-card">
+            <div class="card">
+                <h3>Standard Plan</h3>
+                <p>Includes gym access, group classes, and progress tracking. Great for beginners and regular exercisers.</p>
+            </div>
+            <div class="card">
+                <h3>Premium Plan</h3>
+                <p>Everything in Standard plus personal training sessions, nutrition coaching, and recovery support.</p>
+            </div>
+            <div class="card">
+                <h3>Online Admission</h3>
+                <p>Apply directly through the form. We’ll contact you within 24 hours to confirm your membership and start date.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="trainers">
+        <div class="section-title"><h2>Expert Trainers</h2></div>
+        <div class="trainers">
+            <div class="trainer">
+                <h3>Jordan Lee</h3>
+                <p>Strength & conditioning coach with 10 years of experience helping members build power and muscle.</p>
+                <strong>Specialty: Weightlifting, HIIT</strong>
+            </div>
+            <div class="trainer">
+                <h3>Sara Patel</h3>
+                <p>Certified functional training expert focused on mobility, group classes, and sustainable routines.</p>
+                <strong>Specialty: Functional Fitness, Yoga</strong>
+            </div>
+            <div class="trainer">
+                <h3>Marcus Chen</h3>
+                <p>Nutrition advisor and personal trainer guiding members through meal planning and body transformation.</p>
+                <strong>Specialty: Nutrition, Body Composition</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="admission">
+        <div class="section-title"><h2>Apply for Admission</h2></div>
+        <div class="glass-card">
+            <form id="admissionForm">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Your name" required />
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-field">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" required />
+                    </div>
+                    <div class="form-field">
+                        <label for="plan">Preferred Plan</label>
+                        <select id="plan" name="plan" required>
+                            <option value="">Select a plan</option>
+                            <option>Standard Plan</option>
+                            <option>Premium Plan</option>
+                            <option>Family Plan</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="goals">Fitness Goals</label>
+                    <textarea id="goals" name="goals" placeholder="Tell us what you'd like to achieve" required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-title"><h2>Contact & Location</h2></div>
+        <div class="grid-card">
+            <div class="card">
+                <h3>Location</h3>
+                <p>123 Fitness Avenue, Wellness City</p>
+                <p>Open daily from 5:00 AM to 11:00 PM.</p>
+            </div>
+            <div class="card">
+                <h3>Contact</h3>
+                <p>Email: support@hytechgym.com</p>
+                <p>Phone: +1 (800) 555-0142</p>
+            </div>
+            <div class="card">
+                <h3>Member Support</h3>
+                <p>Need help choosing the right plan? Our team is ready to answer questions and guide your first visit.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#admission">Admission</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>&copy; 2026 Hytech Gym. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('admissionForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const plan = document.getElementById('plan').value;
+
+            if (!name || !email || !plan) {
+                alert('Please complete all required fields before submitting.');
+                return;
+            }
+
+            alert(`Thank you, ${name}! Your admission request for ${plan} has been received. We will contact you soon.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
